@@ -14,7 +14,7 @@ YouTube + OpenAI News + Anthropic feeds
      Transcript / article extraction
                  |
                  v
-       OpenAI-powered digest creation
+       Gemini-powered digest creation
                  |
                  v
       Personalized ranking and email
@@ -23,7 +23,7 @@ YouTube + OpenAI News + Anthropic feeds
 - Collects recent content from configured YouTube channels, OpenAI News, and Anthropic feeds.
 - Stores source metadata in PostgreSQL and avoids duplicate records.
 - Fetches YouTube transcripts and extracts article content for processing.
-- Uses OpenAI to create structured titles and concise summaries.
+- Uses Google Gemini to create structured titles and concise summaries.
 - Prioritizes stories based on a configurable technical profile.
 - Delivers a polished HTML and plain-text email digest through Gmail SMTP.
 
@@ -34,7 +34,7 @@ YouTube + OpenAI News + Anthropic feeds
 | Runtime | Python 3.12+ |
 | Package manager | [uv](https://docs.astral.sh/uv/) |
 | Database | PostgreSQL + SQLAlchemy |
-| AI | OpenAI Responses API |
+| AI | Google Gemini API (`google-genai`) |
 | Content | RSS, YouTube Transcript API, Docling |
 | Delivery | Gmail SMTP |
 | Local database | Docker Compose |
@@ -44,7 +44,7 @@ YouTube + OpenAI News + Anthropic feeds
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/SumitLikeCpp/ai-digest.git
+git clone https://github.com/amphibian1629/ai-digest.git
 cd ai-digest
 uv sync
 ```
@@ -58,7 +58,7 @@ cp app/example.env .env
 ```
 
 ```env
-OPENAI_API_KEY=your_openai_api_key
+GEMINI_API_KEY=your_gemini_api_key
 
 MY_EMAIL=your_email@gmail.com
 APP_PASSWORD=your_gmail_app_password
@@ -151,7 +151,7 @@ main.py             # Command-line entry point
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `OPENAI_API_KEY` | Yes | Creates summaries, ranks stories, and writes the email introduction. |
+| `GEMINI_API_KEY` | Yes | Creates summaries, ranks stories, and writes the email introduction. |
 | `MY_EMAIL` | For email | Gmail address used as sender and recipient. |
 | `APP_PASSWORD` | For email | Gmail App Password for SMTP authentication. |
 | `POSTGRES_*` | Yes | PostgreSQL connection details. |
@@ -167,7 +167,7 @@ main.py             # Command-line entry point
 
 - The project is intended to run on a schedule. Use Task Scheduler, cron, GitHub Actions, or your preferred automation platform to trigger it daily.
 - Gmail requires two-step verification before you can create an App Password.
-- To use a different LLM provider, replace or adapt the OpenAI-backed agent implementations.
+- To use a different LLM provider, replace or adapt the Gemini-backed agent implementations in `app/agent/`.
 
 ## License
 

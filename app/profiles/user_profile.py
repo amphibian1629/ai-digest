@@ -1,5 +1,5 @@
 USER_PROFILE = {
-    "name": "Sumit Kumae",
+    "name": "Sameer Ranjan",
     "title": "AI Engineer",
     "background": "AI engineer with deep interest in practical AI applications, research breakthroughs, and production-ready systems",
     "interests": [
